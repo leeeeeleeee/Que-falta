@@ -52,12 +52,14 @@ nav button[aria-pressed=true]{background:#f8f5e8;color:#2a161c}
 .top button{border:2px solid var(--ink);border-radius:12px;background:var(--yellow);color:#2a161c;padding:6px 12px}
 .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;padding:4px 14px 10px}
 .row section{flex:0 0 82%;margin:0;scroll-snap-align:start}
+header{position:relative}
+#link{position:absolute;top:10px;right:10px;border:1px solid currentColor;background:none;color:inherit;border-radius:99px;padding:5px 10px;font-size:.8rem}
 </style>
 </head>
 <body>
 <main>
 <header><h1>¿Qué<br>falta?</h1><p>Quien lo termina, lo apunta.</p>
-<nav><button type="button" id="b-list" aria-pressed="true">Lista de la compra</button><button type="button" id="b-menu" aria-pressed="false">Menú semanal</button></nav><nav><button type="button" id="link">Copiar enlace para mi pareja</button></nav></header>
+<nav><button type="button" id="b-list" aria-pressed="true">Lista de la compra</button><button type="button" id="b-menu" aria-pressed="false">Menú semanal</button></nav><button type="button" id="link" aria-label="Copiar enlace para mi pareja">🔗 Pareja</button></header>
 <div id="vlist">
 <form id="form">
 <div class="r"><input id="name" class="f" maxlength="60" placeholder="Se ha terminado…" aria-label="Producto" required><button class="add" aria-label="Añadir">+</button></div>
@@ -205,7 +207,7 @@ let armed=0;
  let code=location.hash.slice(1)||load('code')||'';
  if(code.length<20)code=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
  save('code',code);history.replaceState(null,'','#'+code);
- $('link').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('link').textContent='Enlace copiado'}catch(e){$('link').textContent='Cópialo desde la barra de Safari'}};
+ $('link').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('link').textContent='✓ Copiado';setTimeout(()=>$('link').textContent='🔗 Pareja',2000)}catch(e){$('link').textContent='Copia en Safari'}};
  addEventListener('hashchange',()=>location.reload());
  try{
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
